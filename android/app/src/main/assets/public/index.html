@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f4ef"><title>Ритм — личный помощник</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="notebook.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="comfort.css">
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <div class="workspace"><header id="header"></header><main id="content"></main></div>
+  <nav id="mobile-nav"></nav><div id="toast" role="status"></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <button id="secretary-launcher" type="button" data-action="secretary-open" aria-label="Открыть чат с секретарём" aria-haspopup="dialog" aria-expanded="false">✦<span>Чат</span></button>
+  <dialog id="secretary-panel" aria-label="Чат с секретарём"><input id="panel-file-picker" type="file" accept="image/*,application/pdf,text/plain" multiple hidden><div class="secretary-panel-tools"><button type="button" class="btn text" data-action="secretary-full">На весь экран</button><button type="button" class="btn text" data-action="secretary-close" aria-label="Свернуть чат">Свернуть ↓</button></div><div id="secretary-panel-content"></div></dialog>
+  <link rel="stylesheet" href="chat.css"><link rel="stylesheet" href="planner.css">
+  <input id="chat-file-picker" type="file" accept="image/*,application/pdf,text/plain" multiple hidden>
+  <script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+import {jsonRequest} from './http-client.mjs';
+const config=JSON.parse(await readFile('.private/agent.json','utf8'));
+const request=(path,body,token=config.token)=>jsonRequest(config.url+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body,proxy:config.proxy});
+const before=await request('/api/state');assert.equal(before.status,200);
+assert.equal((await request('/api/state',undefined,null)).status,401);
+const preview=await request('/api/proposals',{serverVersion:before.data.serverVersion,preview:true,proposal:{schema_version:1,import_id:randomUUID(),base_revision:before.data.state.revision,operations:[{action:'add',entity:'task',data:{title:'Проверка интервала (не сохранять)',date:'2026-11-05',time:'21:00',end:'09:00'}},{action:'add',entity:'transaction',data:{title:'Проверка расхода (не сохранять)',date:'2026-11-05',amount:1,direction:'expense'}}]}});
+assert.equal(preview.status,200);assert.equal(preview.data.changes.length,2);
+const after=await request('/api/state');assert.equal(after.data.serverVersion,before.data.serverVersion);
+const password=(await readFile('.private/login.txt','utf8')).match(/Пароль: (.+)/)[1].trim();
+const login=await request('/api/login',{username:'owner',password},null);assert.equal(login.status,200);
+assert.equal((await request('/api/state',undefined,login.data.token)).status,200);
+assert.equal((await request('/api/logout',{},login.data.token)).status,200);
+assert.equal((await request('/api/state',undefined,login.data.token)).status,401);
+console.log('Live HTTPS verified: authentication, owner login/logout, agent access, interval/finance preview, no records changed.');

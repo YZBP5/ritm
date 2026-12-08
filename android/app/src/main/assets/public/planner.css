@@ -1,0 +1,90 @@
+/* Planner surfaces and accents are shared by the calendar, lists and navigation. */
+:root {
+  --bg: #f2f5fa; --surface: #fff; --raised: #e5edff; --input: #fff;
+  --text: #192c47; --secondary: #526583; --border: #d8e0ec;
+  --accent: #315fc9; --on-accent: #fff; --agenda-accent: #708bce;
+  font-family: Roboto, "Segoe UI", sans-serif;
+}
+:root[data-theme=dark] {
+  --bg: #111925; --surface: #1a2535; --raised: #263959; --input: #172232;
+  --text: #eef4ff; --secondary: #b1c0d6; --border: #324257;
+  --accent: #a6c0ff; --on-accent: #142649; --agenda-accent: #8ea8e0;
+}
+:root[data-theme=sepia] { --on-accent: #201900; --agenda-accent: #906637; }
+.brand,.mobile-brand {font-weight: 750; letter-spacing: -.07em}
+#sidebar {background:var(--surface)}
+.nav-item.active,#mobile-nav button.active,.native-app #mobile-nav button.active {
+  background:var(--raised); color:var(--accent); border-radius:14px;
+}
+#header {border:0; margin-bottom:10px}
+.calendar-toolbar {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:22px;
+  background:#284f93; color:#fff; padding:22px clamp(18px,4vw,36px);
+  margin-bottom:12px; min-height:96px;
+}
+.calendar-toolbar::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  width:240px; height:240px; top:-150px; right:6%; border:24px solid #ffffff12;
+  border-radius:50%; box-shadow:0 0 0 20px #ffffff09,0 0 0 42px #ffffff08;
+}
+.calendar-title h2 {font-size:clamp(26px,4vw,44px); color:white; font-weight:650; letter-spacing:-.045em}
+.calendar-title>span {color:#e0ecff; font-size:13px}
+.calendar-toolbar .btn {color:var(--text)}
+:root[data-theme=sepia] .calendar-toolbar {background:#644924}
+.week-strip {padding:6px; gap:2px; background:var(--surface); border:1px solid var(--border); border-radius:18px}
+.week-strip .calendar-day {border:0; border-radius:12px; min-height:88px; background:transparent}
+.week-strip .selected-day {background:var(--raised)}
+.calendar-day.selected-day strong,.btn.primary,.dock-add,.chat-send,#secretary-launcher {background:var(--accent);color:var(--on-accent)}
+.day-notebook,.mini-month,.card,.native-note-row,.settings-group,.focus-card {
+  border-radius:18px; background:var(--surface); border:1px solid var(--border);
+}
+.day-notebook,.mini-month,.settings-group,.focus-card {padding:clamp(14px,2vw,25px)}
+.focus-card {margin:20px 0}
+.day-title h2,.simple-heading h2,.notes-page-heading h2 {font-weight:650; letter-spacing:-.04em}
+.day-title h2 span {color:var(--secondary)}
+.agenda .agenda-item {position:relative; padding-left:14px}
+.agenda .agenda-item::before {content:""; position:absolute; left:0; top:23px; bottom:23px; width:3px; border-radius:2px; background:var(--agenda-accent)}
+.agenda .shift-item::before {background:#bf8653}
+.agenda .commute-item::before {background:var(--border)}
+.check {border-radius:50%}
+.native-note-row {margin:8px 0}
+.model-strip {display:flex; align-items:end; flex-wrap:wrap; gap:8px 18px; padding:10px 0}
+.model-strip label,.model-strip small {color:var(--secondary); font-size:12px}
+.model-strip select {display:block; width:auto; min-height:40px; margin-top:3px; padding:6px 12px}
+#secretary-launcher {min-width:42px; min-height:56px}
+@media (prefers-reduced-motion:no-preference) {
+  .btn,.nav-item,.calendar-day {transition:background-color .16s ease,color .16s ease,transform .16s ease}
+  .btn:active,.calendar-day:active {transform:scale(.97)}
+  dialog[open] {animation:planner-enter .18s ease-out}
+  @keyframes planner-enter {from{opacity:0; transform:translateY(8px)}}
+}
+@media(max-width:760px) {
+  .week-strip {gap:0; padding:4px}
+  .week-strip .calendar-day {min-height:78px; padding:8px 1px; gap:4px}
+  .day-tools {gap:2px; flex-wrap:wrap}
+  .day-tools .btn {padding:8px}
+  .chat-messages {min-height:80px}
+}
+
+.calendar-toolbar .choose-month{border:0;background:none;padding:0;color:inherit;font:inherit;text-transform:capitalize;text-align:left}
+.choose-month span{font-size:.65em}
+.native-app .calendar-toolbar>.button-row,.calendar-toolbar>.button-row{display:flex;flex-wrap:nowrap;gap:4px}
+.finance-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px}
+.account-total{font-size:26px;color:var(--text);margin:12px 0 20px;font-variant-numeric:tabular-nums}
+.native-note-editor .note-topbar{order:-1;position:sticky;top:0;bottom:auto;z-index:2;min-height:48px;margin:0;padding:4px 0;border-top:0;border-bottom:1px solid var(--border)}
+.native-note-editor .note-bottom-bar{bottom:0}
+.editing-note .workspace{padding-bottom:0!important}
+.chat-files,.sent-files{margin:6px 0;padding:0;list-style:none}
+.chat-files:empty,.sent-files:empty{display:none}
+.chat-files li,.sent-files li{display:flex;gap:8px;align-items:center;background:var(--raised);padding:3px 8px;border-radius:8px;margin:4px 0;font-size:13px;overflow-wrap:anywhere}
+.chat-files li span{flex:1;min-width:0}
+.chat-files .btn{min-height:32px;padding:0 8px}
+@media(max-width:760px),(pointer:coarse){
+ .calendar-toolbar{gap:6px;padding:16px 12px}
+ .calendar-title h2{font-size:clamp(20px,5.6vw,28px)}
+ .calendar-toolbar .button-row .btn{min-width:40px;padding:6px}
+ .calendar-toolbar [data-action=calendar-today]{display:none}
+ .workspace,.native-app .workspace{padding-bottom:88px}
+ .note-fab{bottom:82px}
+ #toast{bottom:84px}
+}

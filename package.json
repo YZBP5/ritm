@@ -1,0 +1,14 @@
+{
+  "name": "rhythm-personal-assistant",
+  "version": "0.9.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --experimental-vm-modules scripts/check-modules.mjs && node --check web/app.js && node --check web/core.js && node --check server/server.mjs && node --test --test-isolation=none tests/core.test.mjs tests/app.test.mjs tests/calendar.test.mjs tests/features.test.mjs tests/server.test.mjs tests/focus.test.mjs tests/photos.test.mjs && node --test --test-isolation=none tests/sync-client.test.mjs && node --test --test-isolation=none tests/gemini.test.mjs",
+    "server": "node server/server.mjs",
+    "server:setup": "node scripts/setup-server.mjs",
+    "android:build": "node scripts/android.mjs"
+  }
+}

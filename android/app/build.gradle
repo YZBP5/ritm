@@ -1,0 +1,17 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'ru.rhythm.assistant'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'ru.rhythm.course'
+        minSdk 26
+        targetSdk 35
+        versionCode 18
+        versionName '0.9.3'
+    }
+    signingConfigs.debug.storeFile = rootProject.file('../.private/rhythm-course-signing.keystore')
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="Ритм Лайт" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light">
+        <activity android:name=".EditorActivity" android:label="Карточка дела" />
+        <activity android:name=".DetailActivity" android:label="Дело" />
+        <activity android:name=".TasksActivity" android:label="Мои дела" />
+        <activity android:name=".HomeActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
